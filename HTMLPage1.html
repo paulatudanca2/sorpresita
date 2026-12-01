@@ -1,0 +1,434 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una sorpresita para ti ♡</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #e7ecdf;
+            font-family: 'DM Sans', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 15px;
+            color: #665c49;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 470px;
+            background: #f8f6ee;
+            border-radius: 25px;
+            padding: 35px 28px;
+            text-align: center;
+            box-shadow: 0 12px 40px #66745820;
+            border: 1px solid #dce3d3;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .container::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 7px;
+                background: #9baa8d;
+            }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: #64785b;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .intro {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #80745f;
+            margin-bottom: 27px;
+        }
+
+        .lock-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            color: #78664f;
+            margin-bottom: 10px;
+        }
+
+        .small {
+            font-size: 13px;
+            color: #9a8d77;
+            margin-bottom: 22px;
+        }
+
+        /* CÓDIGO */
+
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 9px;
+            margin-bottom: 25px;
+        }
+
+        .dot {
+            width: 30px;
+            height: 39px;
+            border: 1.5px solid #c9cdbb;
+            border-radius: 8px;
+            background: #edf0e7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            color: #667b5d;
+            font-weight: 700;
+        }
+
+            .dot.filled {
+                background: #dce5d5;
+                border-color: #9baa8d;
+            }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            max-width: 290px;
+            margin: auto;
+        }
+
+        .key {
+            border: none;
+            border-radius: 12px;
+            height: 53px;
+            background: #e7e8dc;
+            color: #76664e;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 19px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+            .key:hover {
+                background: #d7dfcd;
+                transform: translateY(-2px);
+            }
+
+            .key:active {
+                transform: scale(0.95);
+            }
+
+            .key.action {
+                background: #d8cbb5;
+                font-size: 16px;
+            }
+
+            .key.confirm {
+                background: #829578;
+                color: white;
+            }
+
+                .key.confirm:hover {
+                    background: #71866a;
+                }
+
+        .message {
+            min-height: 25px;
+            margin-top: 18px;
+            font-size: 14px;
+            color: #a16e58;
+            font-weight: 600;
+        }
+
+        /* PANTALLA FINAL */
+
+        #success {
+            display: none;
+            animation: appear 1s ease;
+        }
+
+            #success h1 {
+                font-size: 35px;
+                margin-bottom: 18px;
+            }
+
+        .photo {
+            width: 100%;
+            border-radius: 16px;
+            margin: 10px 0 23px;
+            border: 5px solid white;
+            box-shadow: 0 5px 18px #00000018;
+        }
+
+        .success-message {
+            font-family: 'Playfair Display', serif;
+            color: #64785b;
+            font-size: 23px;
+            margin-bottom: 17px;
+        }
+
+        .voucher {
+            background: #e9eee3;
+            border: 1px dashed #9baa8d;
+            border-radius: 16px;
+            padding: 22px 18px;
+            line-height: 1.9;
+            color: #74684f;
+            font-size: 16px;
+        }
+
+        .love {
+            color: #71866a;
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            margin-top: 18px;
+        }
+
+        .decoration {
+            color: #a8b79c;
+            font-size: 19px;
+            margin-top: 20px;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .shake {
+            animation: shake 0.35s;
+        }
+
+        @keyframes shake {
+            0%, 100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-6px);
+            }
+
+            75% {
+                transform: translateX(6px);
+            }
+        }
+
+        @media (max-width: 380px) {
+            .container {
+                padding: 30px 17px;
+            }
+
+            .dot {
+                width: 27px;
+                height: 36px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container" id="main">
+
+        <!-- PANTALLA DE CONTRASEÑA -->
+
+        <div id="login">
+
+            <div class="lock-icon">🔐</div>
+
+            <h1>Una sorpresita for you jijiji ♡</h1>
+
+            <p class="intro">
+                Para saber cuál es la sorpresa tienes que
+                adivinar la contraseña (no es difícil,
+                solo piensa un poquito en nosotros)
+            </p>
+
+            <div class="subtitle">Introduce la contraseña</div>
+
+            <p class="small">8 cifras</p>
+
+            <div class="dots" id="dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+
+            <div class="keypad">
+
+                <button class="key" onclick="addNumber('1')">1</button>
+                <button class="key" onclick="addNumber('2')">2</button>
+                <button class="key" onclick="addNumber('3')">3</button>
+
+                <button class="key" onclick="addNumber('4')">4</button>
+                <button class="key" onclick="addNumber('5')">5</button>
+                <button class="key" onclick="addNumber('6')">6</button>
+
+                <button class="key" onclick="addNumber('7')">7</button>
+                <button class="key" onclick="addNumber('8')">8</button>
+                <button class="key" onclick="addNumber('9')">9</button>
+
+                <button class="key action" onclick="deleteNumber()">⌫</button>
+                <button class="key" onclick="addNumber('0')">0</button>
+                <button class="key confirm" onclick="checkPassword()">✓</button>
+
+            </div>
+
+            <p class="message" id="message"></p>
+
+        </div>
+
+
+        <!-- PANTALLA DE LA SORPRESA -->
+
+        <div id="success">
+
+            <h1>ole ole molt beeeeee amor!!!</h1>
+
+            <img src="foto-excursion.jpeg"
+                 alt="Una foto nuestra"
+                 class="photo">
+
+            <div class="voucher">
+
+                Esto es un vale para una excursión de montaña súper guay
+                a algún lugar very beautiful (y preparada con
+                antelación!!!! por mí) para cuando quieras
+                mi amor.
+
+                <div class="love">T'estimo</div>
+
+            </div>
+
+            <div class="decoration">♡ ✿ ♡ ✿ ♡</div>
+
+        </div>
+
+    </div>
+
+
+    <script>// CONTRASEÑA SECRETA
+const password = "07022026";
+
+let entered = "";
+
+// AÑADIR NÚMEROS
+function addNumber(number) {
+
+    if (entered.length >= 8) return;
+
+    entered += number;
+
+    updateDots();
+
+    document.getElementById("message").textContent = "";
+
+}
+
+// BORRAR EL ÚLTIMO NÚMERO
+function deleteNumber() {
+
+    entered = entered.slice(0, -1);
+
+    updateDots();
+
+    document.getElementById("message").textContent = "";
+
+}
+
+// ACTUALIZAR LOS CÍRCULOS
+function updateDots() {
+
+    const dots = document.querySelectorAll(".dot");
+
+    dots.forEach((dot, index) => {
+
+        if (index < entered.length) {
+            dot.textContent = "●";
+            dot.classList.add("filled");
+        } else {
+            dot.textContent = "";
+            dot.classList.remove("filled");
+        }
+
+    });
+
+}
+
+// COMPROBAR CONTRASEÑA
+function checkPassword() {
+
+    const main = document.getElementById("main");
+    const message = document.getElementById("message");
+
+    if (entered.length !== 8) {
+
+        message.textContent = "Eres bobo o qué?";
+
+        main.classList.remove("shake");
+        void main.offsetWidth;
+        main.classList.add("shake");
+
+        return;
+    }
+
+    if (entered === password) {
+
+        document.getElementById("login").style.display = "none";
+
+        document.getElementById("success").style.display = "block";
+
+    } else {
+
+        message.textContent = "Eres bobo o qué?";
+
+        main.classList.remove("shake");
+        void main.offsetWidth;
+        main.classList.add("shake");
+
+        entered = "";
+
+        updateDots();
+
+    }
+
+}</script>
+
+</body>
+</html>
